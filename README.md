@@ -6,7 +6,7 @@
 > **Academic Session:** 2026  
 > **Technology Stack:** HTML5, CSS3, Vanilla JavaScript (ES6+), Node.js (v24+), Express.js, SQLite (`node:sqlite`)  
 > **Architecture:** 3-Tier Full-Stack Architecture with Dual-Mode Execution (SQLite + LocalStorage Fallback)  
-> **Repository:** [krishabh7928-jpg/myntra-fashion-ecommerce](https://github.com/krishabh7928-jpg/myntra-fashion-ecommerce)  
+> **Repository:** [codex-rishabh/myntra-fashion-ecommerce](https://github.com/codex-rishabh/myntra-fashion-ecommerce)  
 > **Academic Presentation:** [Myntra_Fashion_BTech_Project_Presentation.pptx](Myntra_Fashion_BTech_Project_Presentation.pptx)  
 > **Viva Preparation Guide:** [Myntra_Project_Viva_Preparation.docx](Myntra_Project_Viva_Preparation.docx)
 
@@ -87,7 +87,7 @@ The application follows a **3-Tier Architecture** with **Dual-Mode Execution**:
 ### Option 1: Full-Stack Mode (Node.js + Express + SQLite)
 1. Clone the repository and open the project directory:
    ```bash
-   git clone https://github.com/krishabh7928-jpg/myntra-fashion-ecommerce.git
+   git clone https://github.com/codex-rishabh/myntra-fashion-ecommerce.git
    cd myntra-fashion-ecommerce
    ```
 2. Install dependencies:
@@ -197,4 +197,4 @@ Additionally, live headless Chrome browser E2E testing against `http://localhost
 - **Student:** Rishabh Kumar  
 - **Degree:** Bachelor of Technology (B.Tech) – Computer Science & Engineering (CSE)  
 - **Academic Session:** 2026  
-- **GitHub:** [krishabh7928-jpg/myntra-fashion-ecommerce](https://github.com/krishabh7928-jpg/myntra-fashion-ecommerce)
+- **GitHub:** [codex-rishabh/myntra-fashion-ecommerce](https://github.com/codex-rishabh/myntra-fashion-ecommerce)
