@@ -6,16 +6,23 @@
  * ============================================================================
  */
 
+const os = require('os');
 const fs = require('fs');
 const path = require('path');
 const { PRODUCTS_DATA } = require('./products_data');
 
-const DB_DIR = path.join(__dirname, 'data');
+const BUNDLED_DB_DIR = path.join(__dirname, 'data');
+const BUNDLED_SQLITE_FILE = path.join(BUNDLED_DB_DIR, 'fashion.db');
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DB_DIR = IS_SERVERLESS ? path.join(os.tmpdir(), 'myntra-data') : BUNDLED_DB_DIR;
 if (!fs.existsSync(DB_DIR)) {
   fs.mkdirSync(DB_DIR, { recursive: true });
 }
 
 const SQLITE_FILE = path.join(DB_DIR, 'fashion.db');
+if (IS_SERVERLESS && !fs.existsSync(SQLITE_FILE) && fs.existsSync(BUNDLED_SQLITE_FILE)) {
+  fs.copyFileSync(BUNDLED_SQLITE_FILE, SQLITE_FILE);
+}
 const JSON_BACKUP_FILE = path.join(DB_DIR, 'myntra_store.json');
 
 // Comprehensive seed catalog (75 authentic fashion products across 5 categories)
@@ -39,9 +46,11 @@ try {
   console.log('✓ Connected to SQLite database:', SQLITE_FILE);
   initializeSqliteSchema(sqliteDb);
 } catch (err) {
-  console.warn('! Node.js native SQLite unavailable, activating resilient JSON file store:', err.message);
-  dbDriver = 'json';
-  initializeJsonStore();
+  console.warn('! File SQLite unavailable, activating in-memory SQLite fallback:', err.message);
+  const { DatabaseSync } = require('node:sqlite');
+  sqliteDb = new DatabaseSync(':memory:');
+  dbDriver = 'sqlite-memory';
+  initializeSqliteSchema(sqliteDb);
 }
 
 function initializeSqliteSchema(db) {
