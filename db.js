@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Myntra - Database Layer (SQLite + Resilient JSON Fallback)
+ * Myntra - Database Layer (SQLite + Serverless In-Memory Fallback)
  * Technology: Native Node.js SQLite (DatabaseSync)
  * Author: Senior Backend Engineer / B.Tech Project Showcase
  * ============================================================================
@@ -23,7 +23,6 @@ const SQLITE_FILE = path.join(DB_DIR, 'fashion.db');
 if (IS_SERVERLESS && !fs.existsSync(SQLITE_FILE) && fs.existsSync(BUNDLED_SQLITE_FILE)) {
   fs.copyFileSync(BUNDLED_SQLITE_FILE, SQLITE_FILE);
 }
-const JSON_BACKUP_FILE = path.join(DB_DIR, 'myntra_store.json');
 
 // Comprehensive seed catalog (75 authentic fashion products across 5 categories)
 const SEED_PRODUCTS = PRODUCTS_DATA;

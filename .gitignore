@@ -26,4 +26,17 @@ Thumbs.db
 *.swp
 *.tmp
 
-.vercel
+# Vercel local cache & temporary artifacts
+.vercel/
+_temp_chrome_*/
+
+# SQLite WAL / journal files & backups
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+*.bak
+
+# Office temporary lock files
+~$*.docx
+~$*.pptx
+

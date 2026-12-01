@@ -4,10 +4,7 @@
  * ============================================================================
  */
 
-const fs = require('fs');
-const path = require('path');
 const db = require('./db');
-const { PRODUCTS_DATA } = require('./products_data');
 
 console.log('================================================================');
 console.log('  🔍 VERIFYING MYNTRA FASHION PLATFORM IMPROVEMENTS');

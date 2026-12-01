@@ -1,3 +1,4 @@
+const os = require('os');
 const fs = require('fs');
 const path = require('path');
 const http = require('http');
@@ -66,7 +67,7 @@ class CDPClient {
 }
 
 async function main() {
-  const tempProfile = path.join(__dirname, `_temp_chrome_${Date.now()}`);
+  const tempProfile = path.join(os.tmpdir(), `myntra_chrome_${Date.now()}`);
   fs.mkdirSync(tempProfile, { recursive: true });
 
   const server = http.createServer(app);

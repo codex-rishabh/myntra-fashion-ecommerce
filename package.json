@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
+    "test": "node test_e2e.js && node audit_suite.js && node final_verification_suite.js && node verify_all_improvements.js",
     "generate-ppt": "node generate_ppt.js"
   },
   "engines": {
